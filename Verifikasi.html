@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verifikasi Teman</title>
+  <style>
+    :root {
+      --bg: #000;
+      --neon: #00ff6a;
+      --error: #ff4a4a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: "Courier New", monospace;
+      background: var(--bg);
+      color: var(--neon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 320px;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid rgba(0,255,106,0.3);
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,255,106,0.2);
+    }
+    h1 {
+      margin: 0 0 10px;
+      color: var(--neon);
+    }
+    p {
+      color: #aaffc4;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid rgba(0,255,106,0.3);
+      background: rgba(0,0,0,0.8);
+      color: var(--neon);
+      border-radius: 6px;
+      margin-bottom: 14px;
+      outline: none;
+      font-size: 1rem;
+      text-align: center;
+    }
+    input::placeholder { color: rgba(0,255,106,0.3); }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #002e15;
+      border: 1px solid rgba(0,255,106,0.3);
+      color: var(--neon);
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00552b;
+      box-shadow: 0 0 10px rgba(0,255,106,0.3);
+    }
+    /* Halaman hasil */
+    .result {
+      text-align: center;
+      font-size: 1.5rem;
+      color: var(--neon);
+      text-shadow: 0 0 10px rgba(0,255,106,0.3);
+      padding: 40px;
+    }
+    .error-page {
+      color: var(--error);
+      text-shadow: 0 0 10px rgba(255,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page">
+    <div class="card" id="verifPage">
+      <h1>VERIFIKASI TEMAN 💻</h1>
+      <p>Masukkan kode rahasia:</p>
+      <input id="codeInput" type="password" placeholder="Masukkan kode..." />
+      <button id="verifyBtn">VERIFIKASI</button>
+    </div>
+  </div>
+
+  <script>
+    const KODE_SAHABAT = "luqman.yanuarta";
+    const btn = document.getElementById("verifyBtn");
+    const input = document.getElementById("codeInput");
+    const page = document.getElementById("page");
+
+    btn.addEventListener("click", () => {
+      const nilai = input.value.trim();
+      if (!nilai) return;
+
+      if (nilai === KODE_SAHABAT) {
+        // Jika benar → tampil halaman sukses
+        page.innerHTML = `
+          <div class="result">
+            🎉 <br><br>
+            <h1>Selamat Anda Telah menjadi Temanku!</h1>
+          </div>
+        `;
+      } else {
+        // Jika salah → tampil halaman gagal
+        page.innerHTML = `
+          <div class="result error-page">
+            💀 <br><br>
+            <h1>DIH NGAKU NGAKU</h1>
+          </div>
+        `;
+      }
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") btn.click();
+    });
+  </script>
+</body>
+</html>
